@@ -4,16 +4,16 @@
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-success.svg)](#quick-start)
 [![CSS Relative Color Syntax](https://img.shields.io/badge/CSS-OKLCH%20Relative%20Colors-purple.svg)](#browser-support)
 
-A zero-dependency, browser-native color palette generator that derives **150 perceptually uniform OKLCH primitive tokens** from three brand seed colors using [CSS Relative Color Syntax](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_colors/Relative_colors).
+A zero-dependency, browser-native color palette generator that derives **160 perceptually uniform OKLCH primitive tokens** from four brand seed colors using [CSS Relative Color Syntax](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_colors/Relative_colors).
 
 > **Live Demo:** Enable GitHub Pages on your repository and replace this line with `https://<your-username>.github.io/oklch-palette-generator/`.
 
 ## Features
 
-- **150 Primitive Tokens from 3 Inputs:** Generates `50–900` scales for Primary, Secondary, and Tinted Neutrals (30 tokens), plus an Extended Spectrum of 12 fixed hues spaced at exact `30°` OKLCH steps (120 tokens).
+- **160 Primitive Tokens from 4 Inputs:** Generates `50–900` scales for Primary, Secondary, Accent, and Tinted Neutrals (40 tokens), plus an Extended Spectrum of 12 fixed hues spaced at exact `30°` OKLCH steps (120 tokens).
 - **100% Dynamic CSS Engine:** Token calculations run directly in CSS (`oklch(from var(--base-primary) ...)`). Changing a single custom property updates the entire palette at runtime.
 - **Multiple Export Formats:** Preview, copy, or download ready-to-use files in **CSS (`:root`)**, **Tailwind CSS v4 (`@theme`)**, or **W3C Design Tokens (`tokens.json`)**.
-- **Editable Hex & Shareable URLs:** Paste 3-digit or 6-digit hex codes directly, test curated presets, and share custom palettes via URL parameters (`?primary=2563eb&secondary=9333ea&neutral=2563eb`).
+- **Editable Hex & Shareable URLs:** Paste 3-digit or 6-digit hex codes directly, test curated presets, and share custom palettes via URL parameters (`?primary=2563eb&secondary=9333ea&accent=f59e0b&neutral=2563eb`).
 - **Accessible & Modern CSS:** Built with `@layer`, native CSS Nesting, semantic `<table>` matrix markup, keyboard focus states, and `prefers-reduced-motion` support.
 
 ## Quick Start
@@ -40,6 +40,11 @@ Drop the downloaded `oklch-color-tokens.css` into your project or import `src/cs
 .button {
   background-color: var(--color-primary-600);
   color: var(--color-neutral-50);
+}
+
+.badge-highlight {
+  background-color: var(--color-accent-100);
+  color: var(--color-accent-800);
 }
 ```
 

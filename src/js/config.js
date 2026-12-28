@@ -6,12 +6,14 @@
 export const DEFAULT_BASES = {
   '--base-primary': '#2563eb',
   '--base-secondary': '#9333ea',
+  '--base-accent': '#f59e0b',
   '--base-neutral': '#2563eb',
 };
 
 export const BRAND_SCALES = [
   { id: 'primary', label: 'Primary', baseVar: '--base-primary' },
   { id: 'secondary', label: 'Secondary', baseVar: '--base-secondary' },
+  { id: 'accent', label: 'Accent', baseVar: '--base-accent' },
   { id: 'neutral', label: 'Neutral (Tinted)', baseVar: '--base-neutral' },
 ];
 
@@ -63,6 +65,7 @@ export const PRESETS = [
     colors: {
       '--base-primary': '#2563eb',
       '--base-secondary': '#9333ea',
+      '--base-accent': '#f59e0b',
       '--base-neutral': '#2563eb',
     },
   },
@@ -72,6 +75,7 @@ export const PRESETS = [
     colors: {
       '--base-primary': '#15803d',
       '--base-secondary': '#0d9488',
+      '--base-accent': '#d97706',
       '--base-neutral': '#14532d',
     },
   },
@@ -81,6 +85,7 @@ export const PRESETS = [
     colors: {
       '--base-primary': '#c2410c',
       '--base-secondary': '#be123c',
+      '--base-accent': '#0284c7',
       '--base-neutral': '#7c2d12',
     },
   },
@@ -90,6 +95,7 @@ export const PRESETS = [
     colors: {
       '--base-primary': '#4f46e5',
       '--base-secondary': '#db2777',
+      '--base-accent': '#06b6d4',
       '--base-neutral': '#312e81',
     },
   },
@@ -99,6 +105,7 @@ export const PRESETS = [
     colors: {
       '--base-primary': '#52525b',
       '--base-secondary': '#27272a',
+      '--base-accent': '#3f3f46',
       '--base-neutral': '#71717a',
     },
   },

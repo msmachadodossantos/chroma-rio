@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>chroma-rio: OKLCH Palette Generator — Dynamic CSS Primitive Color Tokens</title>
-  <meta name="description" content="Zero-dependency OKLCH color palette generator using CSS Relative Color Syntax. Generate 150 primitive design tokens and export CSS, Tailwind v4, or W3C Design Tokens JSON.">
+  <meta name="description" content="Zero-dependency OKLCH color palette generator using CSS Relative Color Syntax. Generate 160 primitive design tokens and export CSS, Tailwind v4, or W3C Design Tokens JSON.">
   <meta property="og:title" content="chroma-rio: OKLCH Palette Generator">
-  <meta property="og:description" content="Generate 150 perceptually uniform OKLCH color tokens from three base brand colors using native CSS Relative Color Syntax.">
+  <meta property="og:description" content="Generate 160 perceptually uniform OKLCH color tokens from four base brand colors using native CSS Relative Color Syntax.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='16' r='10' fill='%232563eb'/%3E%3Ccircle cx='20' cy='16' r='10' fill='%239333ea' fill-opacity='0.82'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./src/css/main.css">
@@ -21,7 +21,7 @@
       <div class="ds-palette__top">
         <div class="ds-palette__title-group">
           <h1 id="palette-title">chroma-rio: OKLCH Palette Generator</h1>
-          <p>Set three brand seed colors to generate dynamic 50–900 scales and a 12-hue extended spectrum using native CSS Relative Color Syntax. Click any swatch to copy its CSS token.</p>
+          <p>Set four brand seed colors (Primary, Secondary, Accent, and Neutral) to generate dynamic 50–900 scales and a 12-hue extended spectrum using native CSS Relative Color Syntax. Click any swatch to copy its CSS token.</p>
         </div>
 
         <div class="ds-export-actions" aria-label="Token export actions">
@@ -73,6 +73,12 @@
         </div>
 
         <div class="ds-picker">
+          <label for="picker-accent">Accent</label>
+          <input id="picker-accent" type="color" value="#f59e0b" data-base-var="--base-accent" aria-label="Accent color picker">
+          <input type="text" class="ds-picker__hex" value="#f59e0b" maxlength="7" spellcheck="false" autocomplete="off" data-base-var="--base-accent" aria-label="Accent hex value">
+        </div>
+
+        <div class="ds-picker">
           <label for="picker-neutral">Neutral (Tint)</label>
           <input id="picker-neutral" type="color" value="#2563eb" data-base-var="--base-neutral" aria-label="Neutral tint color picker">
           <input type="text" class="ds-picker__hex" value="#2563eb" maxlength="7" spellcheck="false" autocomplete="off" data-base-var="--base-neutral" aria-label="Neutral tint hex value">
@@ -90,8 +96,8 @@
     <section class="ds-group" aria-labelledby="group-brand">
       <div class="ds-group__header">
         <h2 id="group-brand">Brand Base Scales</h2>
-        <span class="ds-badge">30 tokens</span>
-        <p>Core scales derived directly from the three inputs above. Neutrals inherit the chosen hue with chroma clamped between <code>0.006</code> and <code>0.014</code>.</p>
+        <span class="ds-badge">40 tokens</span>
+        <p>Core scales derived directly from the four inputs above. Neutrals inherit the chosen hue with chroma clamped between <code>0.006</code> and <code>0.014</code>.</p>
       </div>
 
       <div class="ds-brand-scales" id="brand-scales"></div>
@@ -117,7 +123,7 @@
       <details class="ds-export-preview">
         <summary id="export-heading">
           <span>Preview exportable file (<code id="export-filename">oklch-color-tokens.css</code>)</span>
-          <span class="ds-badge">150 tokens + 3 base</span>
+          <span class="ds-badge">160 tokens + 4 base</span>
         </summary>
         <pre><code id="export-preview"></code></pre>
       </details>

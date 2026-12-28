@@ -1,6 +1,6 @@
-# Contributing to chroma-rio
+# Contributing to chroma-rio: OKLCH Palette Generator
 
-Thank you for considering contributing to chroma-rio.
+Thank you for considering contributing to chroma-rio: OKLCH Palette Generator.
 
 ## Development Workflow
 

@@ -63,6 +63,7 @@ export function buildCssTokens(base = DEFAULT_BASES, options = {}) {
 ${indent}/* Configurable brand inputs */
 ${indent}--base-primary: ${base['--base-primary']};
 ${indent}--base-secondary: ${base['--base-secondary']};
+${indent}--base-accent: ${base['--base-accent']};
 ${indent}--base-neutral: ${base['--base-neutral']};
 
 ${indent}/* Primary scale (50–900) */
@@ -70,6 +71,9 @@ ${formatBrandScale('primary', '--base-primary', indent)}
 
 ${indent}/* Secondary scale (50–900) */
 ${formatBrandScale('secondary', '--base-secondary', indent)}
+
+${indent}/* Accent scale (50–900) */
+${formatBrandScale('accent', '--base-accent', indent)}
 
 ${indent}/* Tinted neutral scale (50–900) */
 ${formatNeutralScale(indent)}
@@ -82,12 +86,13 @@ ${rootIndent}}`;
 
   if (wrapInLayer) {
     return `/**
- * Defines primitive OKLCH color tokens generated from the three base brand colors.
+ * Defines primitive OKLCH color tokens generated from the four base brand colors.
  * Generated from src/js/config.js via scripts/build-tokens.mjs.
  *
  * @layer tokens
  * @var --base-primary Base hex color used to derive the primary and spectrum scales.
  * @var --base-secondary Base hex color used to derive the secondary scale.
+ * @var --base-accent Base hex color used to derive the accent scale.
  * @var --base-neutral Base hex color used to tint the neutral scale.
  */
 
@@ -100,11 +105,12 @@ ${body}
   return `/**
  * chroma-rio: OKLCH Palette Generator — Primitive Color Tokens
  * Color space: OKLCH (CSS Relative Color Syntax)
- * Total: 150 primitive tokens (30 brand + 120 extended spectrum)
+ * Total: 160 primitive tokens (40 brand + 120 extended spectrum)
  *
  * Configured base colors:
  *   - Primary:   ${base['--base-primary']}
  *   - Secondary: ${base['--base-secondary']}
+ *   - Accent:    ${base['--base-accent']}
  *   - Neutral:   ${base['--base-neutral']} (tinted, clamped chroma)
  *
  * Tip: If your project uses Cascade Layers, import with:
@@ -131,6 +137,7 @@ export function buildTailwindTheme(base = DEFAULT_BASES) {
 :root {
   --base-primary: ${base['--base-primary']};
   --base-secondary: ${base['--base-secondary']};
+  --base-accent: ${base['--base-accent']};
   --base-neutral: ${base['--base-neutral']};
 }
 
@@ -140,6 +147,9 @@ ${formatBrandScale('primary', '--base-primary', '  ')}
 
   /* Secondary scale (50–900) */
 ${formatBrandScale('secondary', '--base-secondary', '  ')}
+
+  /* Accent scale (50–900) */
+${formatBrandScale('accent', '--base-accent', '  ')}
 
   /* Tinted neutral scale (50–900) */
 ${formatNeutralScale('  ')}
@@ -160,11 +170,13 @@ export function buildDesignTokensJson(base = DEFAULT_BASES) {
     base: {
       primary: { $type: 'color', $value: base['--base-primary'] },
       secondary: { $type: 'color', $value: base['--base-secondary'] },
+      accent: { $type: 'color', $value: base['--base-accent'] },
       neutral: { $type: 'color', $value: base['--base-neutral'] },
     },
     color: {
       primary: {},
       secondary: {},
+      accent: {},
       neutral: {},
     },
   };
@@ -177,6 +189,10 @@ export function buildDesignTokensJson(base = DEFAULT_BASES) {
     tokens.color.secondary[step] = {
       $type: 'color',
       $value: getBrandValue('--base-secondary', l, cMult),
+    };
+    tokens.color.accent[step] = {
+      $type: 'color',
+      $value: getBrandValue('--base-accent', l, cMult),
     };
   });
 

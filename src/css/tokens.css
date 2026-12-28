@@ -1,10 +1,11 @@
 /**
- * Defines primitive OKLCH color tokens generated from the three base brand colors.
+ * Defines primitive OKLCH color tokens generated from the four base brand colors.
  * Generated from src/js/config.js via scripts/build-tokens.mjs.
  *
  * @layer tokens
  * @var --base-primary Base hex color used to derive the primary and spectrum scales.
  * @var --base-secondary Base hex color used to derive the secondary scale.
+ * @var --base-accent Base hex color used to derive the accent scale.
  * @var --base-neutral Base hex color used to tint the neutral scale.
  */
 
@@ -13,6 +14,7 @@
     /* Configurable brand inputs */
     --base-primary: #2563eb;
     --base-secondary: #9333ea;
+    --base-accent: #f59e0b;
     --base-neutral: #2563eb;
 
     /* Primary scale (50–900) */
@@ -38,6 +40,18 @@
     --color-secondary-700: oklch(from var(--base-secondary) 0.40 calc(c * 0.80) h);
     --color-secondary-800: oklch(from var(--base-secondary) 0.32 calc(c * 0.65) h);
     --color-secondary-900: oklch(from var(--base-secondary) 0.24 calc(c * 0.45) h);
+
+    /* Accent scale (50–900) */
+    --color-accent-50:  oklch(from var(--base-accent) 0.97 calc(c * 0.12) h);
+    --color-accent-100: oklch(from var(--base-accent) 0.93 calc(c * 0.25) h);
+    --color-accent-200: oklch(from var(--base-accent) 0.86 calc(c * 0.45) h);
+    --color-accent-300: oklch(from var(--base-accent) 0.76 calc(c * 0.70) h);
+    --color-accent-400: oklch(from var(--base-accent) 0.66 calc(c * 0.90) h);
+    --color-accent-500: oklch(from var(--base-accent) 0.56 c h);
+    --color-accent-600: oklch(from var(--base-accent) 0.48 calc(c * 0.95) h);
+    --color-accent-700: oklch(from var(--base-accent) 0.40 calc(c * 0.80) h);
+    --color-accent-800: oklch(from var(--base-accent) 0.32 calc(c * 0.65) h);
+    --color-accent-900: oklch(from var(--base-accent) 0.24 calc(c * 0.45) h);
 
     /* Tinted neutral scale (50–900) */
     --color-neutral-50:  oklch(from var(--base-neutral) 0.98 min(c, 0.006) h);

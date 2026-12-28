@@ -3,6 +3,7 @@ import { DEFAULT_BASES } from './config.js';
 const PARAM_MAP = {
   primary: '--base-primary',
   secondary: '--base-secondary',
+  accent: '--base-accent',
   neutral: '--base-neutral',
 };
 
