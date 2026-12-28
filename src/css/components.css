@@ -1,0 +1,529 @@
+/**
+ * Styles interactive controls, swatches, spectrum matrix cells, export preview, and notifications.
+ *
+ * @layer components
+ */
+
+@layer components {
+  /**
+   * Alerts users when the browser lacks CSS Relative Color Syntax support.
+   *
+   * @component SupportWarning
+   */
+  .ds-support-warning {
+    display: none;
+    padding: 0.875rem 1rem;
+    border: 1px solid #d97706;
+    border-radius: 0.5rem;
+    background-color: #fef3c7;
+    color: #78350f;
+    font-size: 0.875rem;
+  }
+
+  @supports not (color: oklch(from red l c h)) {
+    .ds-support-warning {
+      display: block;
+    }
+  }
+
+  /**
+   * Displays compact metadata counts and labels.
+   *
+   * @component Badge
+   */
+  .ds-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 999px;
+    background-color: var(--color-neutral-100);
+    color: var(--color-neutral-700);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  /**
+   * Combines a native color input and editable hex text input for each brand seed.
+   *
+   * @component ColorPicker
+   */
+  .ds-picker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 0.5rem;
+    background-color: var(--color-neutral-100);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: border-color 150ms ease;
+
+    &:hover {
+      border-color: var(--color-neutral-300);
+    }
+
+    /* Applies a shared focus ring whenever either nested input receives keyboard focus. */
+    &:has(input:focus-visible) {
+      outline: 2px solid var(--color-primary-600);
+      outline-offset: 2px;
+    }
+
+    & input[type="color"] {
+      inline-size: 1.75rem;
+      block-size: 1.75rem;
+      padding: 0;
+      border: none;
+      border-radius: 0.3rem;
+      background: transparent;
+      cursor: pointer;
+
+      &::-webkit-color-swatch-wrapper {
+        padding: 0;
+      }
+
+      &::-webkit-color-swatch {
+        /* Uses relative OKLCH alpha to keep the swatch border subtle on any neutral tint. */
+        border: 1px solid oklch(from var(--color-neutral-900) l c h / 0.16);
+        border-radius: 0.25rem;
+      }
+
+      &::-moz-color-swatch {
+        border: 1px solid oklch(from var(--color-neutral-900) l c h / 0.16);
+        border-radius: 0.25rem;
+      }
+    }
+  }
+
+  /**
+   * Styles the editable hex text input paired with each color picker.
+   *
+   * @component HexInput
+   */
+  .ds-picker__hex {
+    inline-size: 5.2rem;
+    padding: 0.18rem 0.35rem;
+    border: 1px solid transparent;
+    border-radius: 0.3rem;
+    background-color: var(--color-neutral-50);
+    color: var(--color-neutral-700);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-primary-500);
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--color-red-600);
+      color: var(--color-red-700);
+    }
+  }
+
+  /**
+   * Styles preset chips for quick palette exploration.
+   *
+   * @component PresetButton
+   */
+  .ds-presets__label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-neutral-600);
+    margin-inline-end: 0.25rem;
+  }
+
+  .ds-preset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 999px;
+    background-color: var(--color-neutral-50);
+    color: var(--color-neutral-700);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+
+    &:hover {
+      border-color: var(--color-neutral-300);
+      background-color: var(--color-neutral-100);
+      color: var(--color-neutral-900);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary-600);
+      outline-offset: 2px;
+    }
+  }
+
+  .ds-preset-btn__dot {
+    inline-size: 0.7rem;
+    block-size: 0.7rem;
+    border-radius: 999px;
+    border: 1px solid oklch(from var(--color-neutral-900) l c h / 0.16);
+  }
+
+  /**
+   * Styles primary and secondary action buttons and export format selectors.
+   *
+   * @component Button
+   */
+  .ds-select {
+    padding: 0.52rem 0.8rem;
+    border: 1px solid var(--color-neutral-300);
+    border-radius: 0.5rem;
+    background-color: var(--color-neutral-50);
+    color: var(--color-neutral-800);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary-600);
+      outline-offset: 2px;
+    }
+  }
+
+  .ds-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid var(--color-neutral-300);
+    border-radius: 0.5rem;
+    background-color: transparent;
+    color: var(--color-neutral-800);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
+
+    &:hover {
+      background-color: var(--color-neutral-200);
+      color: var(--color-neutral-900);
+    }
+
+    &:active {
+      transform: translateY(1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary-600);
+      outline-offset: 2px;
+    }
+
+    & svg {
+      inline-size: 1rem;
+      block-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    &.ds-btn--primary {
+      border-color: var(--color-primary-600);
+      background-color: var(--color-primary-600);
+      color: var(--color-neutral-50);
+
+      &:hover {
+        border-color: var(--color-primary-700);
+        background-color: var(--color-primary-700);
+        color: var(--color-neutral-50);
+      }
+    }
+  }
+
+  /**
+   * Displays clickable brand color swatches with inline copy feedback.
+   *
+   * @component Swatch
+   */
+  .ds-swatch {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    inline-size: 100%;
+    min-block-size: 6rem;
+    padding: 0.75rem;
+    border: 1px solid oklch(from var(--color-neutral-900) l c h / 0.08);
+    border-radius: 0.625rem;
+    background-color: var(--swatch);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-align: start;
+    cursor: pointer;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+
+    &[data-tone="light"] {
+      color: var(--color-neutral-900);
+    }
+
+    &[data-tone="dark"] {
+      color: var(--color-neutral-50);
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px oklch(from var(--color-neutral-900) l c h / 0.12);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary-600);
+      outline-offset: 2px;
+    }
+
+    &::after {
+      /* Reads the localized copied label from the HTML data attribute. */
+      content: attr(data-copied-label);
+      position: absolute;
+      inset-block-start: 0.5rem;
+      inset-inline-end: 0.5rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.3rem;
+      background-color: var(--color-neutral-900);
+      color: var(--color-neutral-50);
+      font-family: system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(-2px);
+      pointer-events: none;
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+
+    &.is-copied::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /**
+   * Styles the semantic HTML table for the 12-hue extended spectrum matrix.
+   *
+   * @component SpectrumMatrix
+   */
+  .ds-matrix {
+    inline-size: 100%;
+    min-inline-size: 50rem;
+    border-collapse: separate;
+    border-spacing: 0.4rem;
+    table-layout: fixed;
+
+    & td {
+      padding: 0;
+    }
+  }
+
+  .ds-matrix__corner {
+    inline-size: 8.5rem;
+    text-align: start;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-neutral-500);
+  }
+
+  .ds-matrix__col-label {
+    text-align: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-neutral-600);
+  }
+
+  .ds-matrix__family {
+    inline-size: 8.5rem;
+    padding-inline-end: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-neutral-800);
+    text-align: start;
+    white-space: nowrap;
+
+    & span {
+      text-transform: capitalize;
+    }
+
+    & code {
+      margin-inline-start: 0.4rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--color-neutral-500);
+    }
+  }
+
+  .ds-matrix__swatch {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: 3.1rem;
+    padding: 0.25rem;
+    border: 1px solid oklch(from var(--color-neutral-900) l c h / 0.08);
+    border-radius: 0.45rem;
+    background-color: var(--swatch);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 140ms ease, box-shadow 140ms ease;
+
+    &[data-tone="light"] {
+      color: var(--color-neutral-900);
+    }
+
+    &[data-tone="dark"] {
+      color: var(--color-neutral-50);
+    }
+
+    &:hover {
+      z-index: 2;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 6px 14px oklch(from var(--color-neutral-900) l c h / 0.16);
+    }
+
+    &:focus-visible {
+      z-index: 3;
+      outline: 2px solid var(--color-primary-600);
+      outline-offset: 2px;
+    }
+
+    &.is-copied::after {
+      content: "✓";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      border-radius: inherit;
+      background-color: oklch(from var(--color-neutral-900) l c h / 0.72);
+      color: var(--color-neutral-50);
+      font-family: system-ui, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+  }
+
+  /**
+   * Styles the collapsible code preview panel for exported tokens.
+   *
+   * @component ExportPreview
+   */
+  .ds-export-preview {
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 0.625rem;
+    background-color: var(--color-neutral-100);
+    overflow: hidden;
+
+    & summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1.15rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-neutral-800);
+      cursor: pointer;
+      user-select: none;
+
+      &:hover {
+        background-color: var(--color-neutral-200);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--color-primary-600);
+        outline-offset: -2px;
+      }
+    }
+
+    & pre {
+      max-block-size: 24rem;
+      overflow: auto;
+      padding: 1.15rem;
+      border-block-start: 1px solid var(--color-neutral-200);
+      background-color: var(--color-neutral-900);
+      color: var(--color-neutral-100);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.55;
+    }
+  }
+
+  /**
+   * Highlights accessibility and contrast notes below the extended spectrum.
+   *
+   * @component CalloutNote
+   */
+  .ds-note {
+    padding: 0.85rem 1rem;
+    border-inline-start: 3px solid var(--color-primary-500);
+    border-radius: 0 0.5rem 0.5rem 0;
+    background-color: var(--color-neutral-100);
+    font-size: 0.85rem;
+    color: var(--color-neutral-700);
+  }
+
+  /**
+   * Renders transient status notifications in the bottom corner.
+   *
+   * @component Toast
+   */
+  .ds-toast {
+    position: fixed;
+    inset-block-end: 1.25rem;
+    inset-inline-end: 1.25rem;
+    z-index: 20;
+    /* Constrains toast width to 26rem while preserving viewport margin on mobile. */
+    max-inline-size: min(26rem, calc(100vw - 2.5rem));
+    padding: 0.65rem 1rem;
+    border-radius: 0.5rem;
+    background-color: var(--color-neutral-900);
+    color: var(--color-neutral-50);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    box-shadow: 0 12px 28px oklch(from var(--color-neutral-900) l c h / 0.24);
+    opacity: 0;
+    transform: translateY(0.5rem);
+    pointer-events: none;
+    transition: opacity 160ms ease, transform 160ms ease;
+
+    &.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /**
+   * Disables motion transitions and hover transforms for users who prefer reduced motion.
+   *
+   * @component ReducedMotion
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .ds-picker,
+    .ds-preset-btn,
+    .ds-btn,
+    .ds-swatch,
+    .ds-swatch::after,
+    .ds-matrix__swatch,
+    .ds-toast {
+      transition: none;
+    }
+
+    .ds-btn:active,
+    .ds-swatch:hover,
+    .ds-matrix__swatch:hover {
+      transform: none;
+    }
+  }
+}

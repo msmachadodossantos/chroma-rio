@@ -1,0 +1,19 @@
+{
+  "name": "oklch-palette-generator",
+  "version": "1.0.0",
+  "description": "Zero-dependency OKLCH primitive color token generator using CSS Relative Color Syntax.",
+  "type": "module",
+  "scripts": {
+    "build:tokens": "node scripts/build-tokens.mjs"
+  },
+  "keywords": [
+    "oklch",
+    "design-tokens",
+    "color-palette",
+    "css",
+    "relative-color-syntax",
+    "design-system",
+    "tailwind"
+  ],
+  "license": "MIT"
+}

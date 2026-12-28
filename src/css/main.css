@@ -1,0 +1,12 @@
+/**
+ * Declares cascade layer order and imports all stylesheet modules.
+ *
+ * @layer reset, tokens, layout, components
+ */
+
+@layer reset, tokens, layout, components;
+
+@import url("./reset.css");
+@import url("./tokens.css");
+@import url("./layout.css");
+@import url("./components.css");

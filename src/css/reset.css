@@ -1,0 +1,42 @@
+/**
+ * Resets default browser spacing, typography inheritance, and box sizing.
+ *
+ * @layer reset
+ */
+
+@layer reset {
+  /**
+   * Normalizes box sizing across all elements and pseudo-elements.
+   *
+   * @component BaseReset
+   */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    color: var(--color-neutral-900);
+    background-color: var(--color-neutral-50);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  pre {
+    margin: 0;
+  }
+
+  button,
+  input,
+  select {
+    font: inherit;
+  }
+}

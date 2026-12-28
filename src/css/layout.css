@@ -1,0 +1,154 @@
+/**
+ * Arranges page containers, header regions, scale grids, and spectrum matrix scrolling.
+ *
+ * @layer layout
+ */
+
+@layer layout {
+  /**
+   * Centers the main workspace and spaces primary content sections.
+   *
+   * @component PaletteLayout
+   */
+  .ds-palette {
+    display: grid;
+    gap: 2.75rem;
+    max-inline-size: 82rem;
+    margin-inline: auto;
+    /* Clamps outer padding smoothly between 1.25rem on small screens and 2.5rem on desktop. */
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    padding-block-end: 4.5rem;
+  }
+
+  /**
+   * Organizes the top page header and bottom divider rule.
+   *
+   * @component PaletteHeader
+   */
+  .ds-palette__header {
+    display: grid;
+    gap: 1.5rem;
+    padding-block-end: 1.5rem;
+    border-block-end: 1px solid var(--color-neutral-200);
+  }
+
+  .ds-palette__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .ds-palette__title-group {
+    display: grid;
+    gap: 0.35rem;
+    max-inline-size: 46rem;
+
+    & h1 {
+      /* Scales the main heading smoothly across viewport widths. */
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    & p {
+      font-size: 0.9375rem;
+      color: var(--color-neutral-600);
+    }
+  }
+
+  .ds-export-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .ds-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .ds-presets {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /**
+   * Stacks palette sections and their descriptive headers.
+   *
+   * @component PaletteGroup
+   */
+  .ds-group {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .ds-group__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+
+    & h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--color-neutral-900);
+    }
+
+    & p {
+      inline-size: 100%;
+      font-size: 0.875rem;
+      color: var(--color-neutral-600);
+    }
+  }
+
+  /**
+   * Lays out individual brand scales and responsive swatch grids.
+   *
+   * @component BrandScale
+   */
+  .ds-brand-scales {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .ds-scale {
+    display: grid;
+    gap: 0.65rem;
+
+    & h3 {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--color-neutral-800);
+    }
+  }
+
+  .ds-scale__grid {
+    display: grid;
+    /* Distributes swatches into responsive columns with an 11.5rem minimum width. */
+    grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+    gap: 0.75rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  /**
+   * Enables horizontal scrolling for the 12-hue spectrum matrix on narrow screens.
+   *
+   * @component MatrixScroll
+   */
+  .ds-matrix-scroll {
+    overflow-x: auto;
+    padding-block-end: 0.5rem;
+  }
+}

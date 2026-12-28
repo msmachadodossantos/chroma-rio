@@ -1,0 +1,201 @@
+/**
+ * Defines primitive OKLCH color tokens generated from the three base brand colors.
+ * Generated from src/js/config.js via scripts/build-tokens.mjs.
+ *
+ * @layer tokens
+ * @var --base-primary Base hex color used to derive the primary and spectrum scales.
+ * @var --base-secondary Base hex color used to derive the secondary scale.
+ * @var --base-neutral Base hex color used to tint the neutral scale.
+ */
+
+@layer tokens {
+  :root {
+    /* Configurable brand inputs */
+    --base-primary: #2563eb;
+    --base-secondary: #9333ea;
+    --base-neutral: #2563eb;
+
+    /* Primary scale (50–900) */
+    --color-primary-50:  oklch(from var(--base-primary) 0.97 calc(c * 0.12) h);
+    --color-primary-100: oklch(from var(--base-primary) 0.93 calc(c * 0.25) h);
+    --color-primary-200: oklch(from var(--base-primary) 0.86 calc(c * 0.45) h);
+    --color-primary-300: oklch(from var(--base-primary) 0.76 calc(c * 0.70) h);
+    --color-primary-400: oklch(from var(--base-primary) 0.66 calc(c * 0.90) h);
+    --color-primary-500: oklch(from var(--base-primary) 0.56 c h);
+    --color-primary-600: oklch(from var(--base-primary) 0.48 calc(c * 0.95) h);
+    --color-primary-700: oklch(from var(--base-primary) 0.40 calc(c * 0.80) h);
+    --color-primary-800: oklch(from var(--base-primary) 0.32 calc(c * 0.65) h);
+    --color-primary-900: oklch(from var(--base-primary) 0.24 calc(c * 0.45) h);
+
+    /* Secondary scale (50–900) */
+    --color-secondary-50:  oklch(from var(--base-secondary) 0.97 calc(c * 0.12) h);
+    --color-secondary-100: oklch(from var(--base-secondary) 0.93 calc(c * 0.25) h);
+    --color-secondary-200: oklch(from var(--base-secondary) 0.86 calc(c * 0.45) h);
+    --color-secondary-300: oklch(from var(--base-secondary) 0.76 calc(c * 0.70) h);
+    --color-secondary-400: oklch(from var(--base-secondary) 0.66 calc(c * 0.90) h);
+    --color-secondary-500: oklch(from var(--base-secondary) 0.56 c h);
+    --color-secondary-600: oklch(from var(--base-secondary) 0.48 calc(c * 0.95) h);
+    --color-secondary-700: oklch(from var(--base-secondary) 0.40 calc(c * 0.80) h);
+    --color-secondary-800: oklch(from var(--base-secondary) 0.32 calc(c * 0.65) h);
+    --color-secondary-900: oklch(from var(--base-secondary) 0.24 calc(c * 0.45) h);
+
+    /* Tinted neutral scale (50–900) */
+    --color-neutral-50:  oklch(from var(--base-neutral) 0.98 min(c, 0.006) h);
+    --color-neutral-100: oklch(from var(--base-neutral) 0.95 min(c, 0.008) h);
+    --color-neutral-200: oklch(from var(--base-neutral) 0.89 min(c, 0.011) h);
+    --color-neutral-300: oklch(from var(--base-neutral) 0.81 min(c, 0.013) h);
+    --color-neutral-400: oklch(from var(--base-neutral) 0.69 min(c, 0.014) h);
+    --color-neutral-500: oklch(from var(--base-neutral) 0.56 min(c, 0.014) h);
+    --color-neutral-600: oklch(from var(--base-neutral) 0.45 min(c, 0.013) h);
+    --color-neutral-700: oklch(from var(--base-neutral) 0.36 min(c, 0.011) h);
+    --color-neutral-800: oklch(from var(--base-neutral) 0.27 min(c, 0.009) h);
+    --color-neutral-900: oklch(from var(--base-neutral) 0.19 min(c, 0.007) h);
+
+    /* Extended spectrum — 12 hues (30° OKLCH steps) × 10 shades (50–900)
+       Chroma tracks --base-primary within the [0.08, 0.16] range. */
+
+    /* Rose (0°) */
+    --color-rose-50:  oklch(from var(--base-primary) 0.97 calc(clamp(0.08, c, 0.16) * 0.12) 0);
+    --color-rose-100: oklch(from var(--base-primary) 0.93 calc(clamp(0.08, c, 0.16) * 0.25) 0);
+    --color-rose-200: oklch(from var(--base-primary) 0.86 calc(clamp(0.08, c, 0.16) * 0.45) 0);
+    --color-rose-300: oklch(from var(--base-primary) 0.76 calc(clamp(0.08, c, 0.16) * 0.70) 0);
+    --color-rose-400: oklch(from var(--base-primary) 0.66 calc(clamp(0.08, c, 0.16) * 0.90) 0);
+    --color-rose-500: oklch(from var(--base-primary) 0.56 clamp(0.08, c, 0.16) 0);
+    --color-rose-600: oklch(from var(--base-primary) 0.48 calc(clamp(0.08, c, 0.16) * 0.95) 0);
+    --color-rose-700: oklch(from var(--base-primary) 0.40 calc(clamp(0.08, c, 0.16) * 0.80) 0);
+    --color-rose-800: oklch(from var(--base-primary) 0.32 calc(clamp(0.08, c, 0.16) * 0.65) 0);
+    --color-rose-900: oklch(from var(--base-primary) 0.24 calc(clamp(0.08, c, 0.16) * 0.45) 0);
+
+    /* Red (30°) */
+    --color-red-50:  oklch(from var(--base-primary) 0.97 calc(clamp(0.08, c, 0.16) * 0.12) 30);
+    --color-red-100: oklch(from var(--base-primary) 0.93 calc(clamp(0.08, c, 0.16) * 0.25) 30);
+    --color-red-200: oklch(from var(--base-primary) 0.86 calc(clamp(0.08, c, 0.16) * 0.45) 30);
+    --color-red-300: oklch(from var(--base-primary) 0.76 calc(clamp(0.08, c, 0.16) * 0.70) 30);
+    --color-red-400: oklch(from var(--base-primary) 0.66 calc(clamp(0.08, c, 0.16) * 0.90) 30);
+    --color-red-500: oklch(from var(--base-primary) 0.56 clamp(0.08, c, 0.16) 30);
+    --color-red-600: oklch(from var(--base-primary) 0.48 calc(clamp(0.08, c, 0.16) * 0.95) 30);
+    --color-red-700: oklch(from var(--base-primary) 0.40 calc(clamp(0.08, c, 0.16) * 0.80) 30);
+    --color-red-800: oklch(from var(--base-primary) 0.32 calc(clamp(0.08, c, 0.16) * 0.65) 30);
+    --color-red-900: oklch(from var(--base-primary) 0.24 calc(clamp(0.08, c, 0.16) * 0.45) 30);
+
+    /* Orange (60°) */
+    --color-orange-50:  oklch(from var(--base-primary) 0.97 calc(clamp(0.08, c, 0.16) * 0.12) 60);
+    --color-orange-100: oklch(from var(--base-primary) 0.93 calc(clamp(0.08, c, 0.16) * 0.25) 60);
+    --color-orange-200: oklch(from var(--base-primary) 0.86 calc(clamp(0.08, c, 0.16) * 0.45) 60);
+    --color-orange-300: oklch(from var(--base-primary) 0.76 calc(clamp(0.08, c, 0.16) * 0.70) 60);
+    --color-orange-400: oklch(from var(--base-primary) 0.66 calc(clamp(0.08, c, 0.16) * 0.90) 60);
+    --color-orange-500: oklch(from var(--base-primary) 0.56 clamp(0.08, c, 0.16) 60);
+    --color-orange-600: oklch(from var(--base-primary) 0.48 calc(clamp(0.08, c, 0.16) * 0.95) 60);
+    --color-orange-700: oklch(from var(--base-primary) 0.40 calc(clamp(0.08, c, 0.16) * 0.80) 60);
+    --color-orange-800: oklch(from var(--base-primary) 0.32 calc(clamp(0.08, c, 0.16) * 0.65) 60);
+    --color-orange-900: oklch(from var(--base-primary) 0.24 calc(clamp(0.08, c, 0.16) * 0.45) 60);
+
+    /* Amber (90°) */
+    --color-amber-50:  oklch(from var(--base-primary) 0.97 calc(clamp(0.08, c, 0.16) * 0.12) 90);
+    --color-amber-100: oklch(from var(--base-primary) 0.93 calc(clamp(0.08, c, 0.16) * 0.25) 90);
+    --color-amber-200: oklch(from var(--base-primary) 0.86 calc(clamp(0.08, c, 0.16) * 0.45) 90);
+    --color-amber-300: oklch(from var(--base-primary) 0.76 calc(clamp(0.08, c, 0.16) * 0.70) 90);
+    --color-amber-400: oklch(from var(--base-primary) 0.66 calc(clamp(0.08, c, 0.16) * 0.90) 90);
+    --color-amber-500: oklch(from var(--base-primary) 0.56 clamp(0.08, c, 0.16) 90);
+    --color-amber-600: oklch(from var(--base-primary) 0.48 calc(clamp(0.08, c, 0.16) * 0.95) 90);
+    --color-amber-700: oklch(from var(--base-primary) 0.40 calc(clamp(0.08, c, 0.16) * 0.80) 90);
+    --color-amber-800: oklch(from var(--base-primary) 0.32 calc(clamp(0.08, c, 0.16) * 0.65) 90);
+    --color-amber-900: oklch(from var(--base-primary) 0.24 calc(clamp(0.08, c, 0.16) * 0.45) 90);
+
+    /* Lime (120°) */
+    --color-lime-50:  oklch(from var(--base-primary) 0.97 calc(clamp(0.08, c, 0.16) * 0.12) 120);
+    --color-lime-100: oklch(from var(--base-primary) 0.93 calc(clamp(0.08, c, 0.16) * 0.25) 120);
+    --color-lime-200: oklch(from var(--base-primary) 0.86 calc(clamp(0.08, c, 0.16) * 0.45) 120);
+    --color-lime-300: oklch(from var(--base-primary) 0.76 calc(clamp(0.08, c, 0.16) * 0.70) 120);
+    --color-lime-400: oklch(from var(--base-primary) 0.66 calc(clamp(0.08, c, 0.16) * 0.90) 120);
+    --color-lime-500: oklch(from var(--base-primary) 0.56 clamp(0.08, c, 0.16) 120);
+    --color-lime-600: oklch(from var(--base-primary) 0.48 calc(clamp(0.08, c, 0.16) * 0.95) 120);
+    --color-lime-700: oklch(from var(--base-primary) 0.40 calc(clamp(0.08, c, 0.16) * 0.80) 120);
+    --color-lime-800: oklch(from var(--base-primary) 0.32 calc(clamp(0.08, c, 0.16) * 0.65) 120);
+    --color-lime-900: oklch(from var(--base-primary) 0.24 calc(clamp(0.08, c, 0.16) * 0.45) 120);
+
+    /* Green (150°) */
+    --color-green-50:  oklch(from var(--base-primary) 0.97 calc(clamp(0.08, c, 0.16) * 0.12) 150);
+    --color-green-100: oklch(from var(--base-primary) 0.93 calc(clamp(0.08, c, 0.16) * 0.25) 150);
+    --color-green-200: oklch(from var(--base-primary) 0.86 calc(clamp(0.08, c, 0.16) * 0.45) 150);
+    --color-green-300: oklch(from var(--base-primary) 0.76 calc(clamp(0.08, c, 0.16) * 0.70) 150);
+    --color-green-400: oklch(from var(--base-primary) 0.66 calc(clamp(0.08, c, 0.16) * 0.90) 150);
+    --color-green-500: oklch(from var(--base-primary) 0.56 clamp(0.08, c, 0.16) 150);
+    --color-green-600: oklch(from var(--base-primary) 0.48 calc(clamp(0.08, c, 0.16) * 0.95) 150);
+    --color-green-700: oklch(from var(--base-primary) 0.40 calc(clamp(0.08, c, 0.16) * 0.80) 150);
+    --color-green-800: oklch(from var(--base-primary) 0.32 calc(clamp(0.08, c, 0.16) * 0.65) 150);
+    --color-green-900: oklch(from var(--base-primary) 0.24 calc(clamp(0.08, c, 0.16) * 0.45) 150);
+
+    /* Teal (180°) */
+    --color-teal-50:  oklch(from var(--base-primary) 0.97 calc(clamp(0.08, c, 0.16) * 0.12) 180);
+    --color-teal-100: oklch(from var(--base-primary) 0.93 calc(clamp(0.08, c, 0.16) * 0.25) 180);
+    --color-teal-200: oklch(from var(--base-primary) 0.86 calc(clamp(0.08, c, 0.16) * 0.45) 180);
+    --color-teal-300: oklch(from var(--base-primary) 0.76 calc(clamp(0.08, c, 0.16) * 0.70) 180);
+    --color-teal-400: oklch(from var(--base-primary) 0.66 calc(clamp(0.08, c, 0.16) * 0.90) 180);
+    --color-teal-500: oklch(from var(--base-primary) 0.56 clamp(0.08, c, 0.16) 180);
+    --color-teal-600: oklch(from var(--base-primary) 0.48 calc(clamp(0.08, c, 0.16) * 0.95) 180);
+    --color-teal-700: oklch(from var(--base-primary) 0.40 calc(clamp(0.08, c, 0.16) * 0.80) 180);
+    --color-teal-800: oklch(from var(--base-primary) 0.32 calc(clamp(0.08, c, 0.16) * 0.65) 180);
+    --color-teal-900: oklch(from var(--base-primary) 0.24 calc(clamp(0.08, c, 0.16) * 0.45) 180);
+
+    /* Cyan (210°) */
+    --color-cyan-50:  oklch(from var(--base-primary) 0.97 calc(clamp(0.08, c, 0.16) * 0.12) 210);
+    --color-cyan-100: oklch(from var(--base-primary) 0.93 calc(clamp(0.08, c, 0.16) * 0.25) 210);
+    --color-cyan-200: oklch(from var(--base-primary) 0.86 calc(clamp(0.08, c, 0.16) * 0.45) 210);
+    --color-cyan-300: oklch(from var(--base-primary) 0.76 calc(clamp(0.08, c, 0.16) * 0.70) 210);
+    --color-cyan-400: oklch(from var(--base-primary) 0.66 calc(clamp(0.08, c, 0.16) * 0.90) 210);
+    --color-cyan-500: oklch(from var(--base-primary) 0.56 clamp(0.08, c, 0.16) 210);
+    --color-cyan-600: oklch(from var(--base-primary) 0.48 calc(clamp(0.08, c, 0.16) * 0.95) 210);
+    --color-cyan-700: oklch(from var(--base-primary) 0.40 calc(clamp(0.08, c, 0.16) * 0.80) 210);
+    --color-cyan-800: oklch(from var(--base-primary) 0.32 calc(clamp(0.08, c, 0.16) * 0.65) 210);
+    --color-cyan-900: oklch(from var(--base-primary) 0.24 calc(clamp(0.08, c, 0.16) * 0.45) 210);
+
+    /* Blue (240°) */
+    --color-blue-50:  oklch(from var(--base-primary) 0.97 calc(clamp(0.08, c, 0.16) * 0.12) 240);
+    --color-blue-100: oklch(from var(--base-primary) 0.93 calc(clamp(0.08, c, 0.16) * 0.25) 240);
+    --color-blue-200: oklch(from var(--base-primary) 0.86 calc(clamp(0.08, c, 0.16) * 0.45) 240);
+    --color-blue-300: oklch(from var(--base-primary) 0.76 calc(clamp(0.08, c, 0.16) * 0.70) 240);
+    --color-blue-400: oklch(from var(--base-primary) 0.66 calc(clamp(0.08, c, 0.16) * 0.90) 240);
+    --color-blue-500: oklch(from var(--base-primary) 0.56 clamp(0.08, c, 0.16) 240);
+    --color-blue-600: oklch(from var(--base-primary) 0.48 calc(clamp(0.08, c, 0.16) * 0.95) 240);
+    --color-blue-700: oklch(from var(--base-primary) 0.40 calc(clamp(0.08, c, 0.16) * 0.80) 240);
+    --color-blue-800: oklch(from var(--base-primary) 0.32 calc(clamp(0.08, c, 0.16) * 0.65) 240);
+    --color-blue-900: oklch(from var(--base-primary) 0.24 calc(clamp(0.08, c, 0.16) * 0.45) 240);
+
+    /* Indigo (270°) */
+    --color-indigo-50:  oklch(from var(--base-primary) 0.97 calc(clamp(0.08, c, 0.16) * 0.12) 270);
+    --color-indigo-100: oklch(from var(--base-primary) 0.93 calc(clamp(0.08, c, 0.16) * 0.25) 270);
+    --color-indigo-200: oklch(from var(--base-primary) 0.86 calc(clamp(0.08, c, 0.16) * 0.45) 270);
+    --color-indigo-300: oklch(from var(--base-primary) 0.76 calc(clamp(0.08, c, 0.16) * 0.70) 270);
+    --color-indigo-400: oklch(from var(--base-primary) 0.66 calc(clamp(0.08, c, 0.16) * 0.90) 270);
+    --color-indigo-500: oklch(from var(--base-primary) 0.56 clamp(0.08, c, 0.16) 270);
+    --color-indigo-600: oklch(from var(--base-primary) 0.48 calc(clamp(0.08, c, 0.16) * 0.95) 270);
+    --color-indigo-700: oklch(from var(--base-primary) 0.40 calc(clamp(0.08, c, 0.16) * 0.80) 270);
+    --color-indigo-800: oklch(from var(--base-primary) 0.32 calc(clamp(0.08, c, 0.16) * 0.65) 270);
+    --color-indigo-900: oklch(from var(--base-primary) 0.24 calc(clamp(0.08, c, 0.16) * 0.45) 270);
+
+    /* Violet (300°) */
+    --color-violet-50:  oklch(from var(--base-primary) 0.97 calc(clamp(0.08, c, 0.16) * 0.12) 300);
+    --color-violet-100: oklch(from var(--base-primary) 0.93 calc(clamp(0.08, c, 0.16) * 0.25) 300);
+    --color-violet-200: oklch(from var(--base-primary) 0.86 calc(clamp(0.08, c, 0.16) * 0.45) 300);
+    --color-violet-300: oklch(from var(--base-primary) 0.76 calc(clamp(0.08, c, 0.16) * 0.70) 300);
+    --color-violet-400: oklch(from var(--base-primary) 0.66 calc(clamp(0.08, c, 0.16) * 0.90) 300);
+    --color-violet-500: oklch(from var(--base-primary) 0.56 clamp(0.08, c, 0.16) 300);
+    --color-violet-600: oklch(from var(--base-primary) 0.48 calc(clamp(0.08, c, 0.16) * 0.95) 300);
+    --color-violet-700: oklch(from var(--base-primary) 0.40 calc(clamp(0.08, c, 0.16) * 0.80) 300);
+    --color-violet-800: oklch(from var(--base-primary) 0.32 calc(clamp(0.08, c, 0.16) * 0.65) 300);
+    --color-violet-900: oklch(from var(--base-primary) 0.24 calc(clamp(0.08, c, 0.16) * 0.45) 300);
+
+    /* Magenta (330°) */
+    --color-magenta-50:  oklch(from var(--base-primary) 0.97 calc(clamp(0.08, c, 0.16) * 0.12) 330);
+    --color-magenta-100: oklch(from var(--base-primary) 0.93 calc(clamp(0.08, c, 0.16) * 0.25) 330);
+    --color-magenta-200: oklch(from var(--base-primary) 0.86 calc(clamp(0.08, c, 0.16) * 0.45) 330);
+    --color-magenta-300: oklch(from var(--base-primary) 0.76 calc(clamp(0.08, c, 0.16) * 0.70) 330);
+    --color-magenta-400: oklch(from var(--base-primary) 0.66 calc(clamp(0.08, c, 0.16) * 0.90) 330);
+    --color-magenta-500: oklch(from var(--base-primary) 0.56 clamp(0.08, c, 0.16) 330);
+    --color-magenta-600: oklch(from var(--base-primary) 0.48 calc(clamp(0.08, c, 0.16) * 0.95) 330);
+    --color-magenta-700: oklch(from var(--base-primary) 0.40 calc(clamp(0.08, c, 0.16) * 0.80) 330);
+    --color-magenta-800: oklch(from var(--base-primary) 0.32 calc(clamp(0.08, c, 0.16) * 0.65) 330);
+    --color-magenta-900: oklch(from var(--base-primary) 0.24 calc(clamp(0.08, c, 0.16) * 0.45) 330);
+  }
+}
